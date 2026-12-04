@@ -40,3 +40,7 @@ bun run build
 For route or shared-shell changes, verify the reachable dev server against `/`,
 `/movies`, `/movies/[movieId]`, and `/theaters`. For local component changes,
 verify the affected routes.
+
+## Keep going
+
+Before you stop, ask yourself: "Is there a next step the user would want me to take?" If so, keep going until the requested work is complete. Stay within the user's authorized scope and pause when required approval or missing information blocks the next step.
