@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import staticData from "./static-data.json";
 import { listMovies, listTheaters, readMovie } from "./staticData";
 
 describe("static demo data", () => {
@@ -35,26 +36,27 @@ describe("static demo data", () => {
   });
 
   it("keeps legacy positive integer ids that routes and components key on", () => {
-    const ids = (rows: object[], fields: string[]) =>
-      rows.flatMap((row) =>
-        fields.map((field) => (row as Record<string, unknown>)[field]),
-      );
-    const all = [
-      ...ids(listMovies(), ["movie_id"]),
-      ...ids(listTheaters(), ["theater_id"]),
-      ...listMovies().flatMap((movie) =>
-        ids(readMovie(movie.movie_id)?.reviews ?? [], [
-          "review_id",
-          "movie_id",
-          "critic_id",
-        ]),
+    // Check the raw rows: the read helpers drop rows whose ids don't join.
+    const tables = Object.entries(staticData) as [string, object[]][];
+    const bad = tables.flatMap(([table, rows]) =>
+      rows.flatMap((row, index) =>
+        Object.entries(row)
+          .filter(([field]) => field.endsWith("_id"))
+          .filter(([, id]) => !Number.isInteger(id) || (id as number) < 1)
+          .map(([field, id]) => `${table}[${index}].${field} = ${id}`),
       ),
-    ];
+    );
 
-    expect(all.length).toBeGreaterThan(16);
-    expect(
-      all.filter((id) => !Number.isInteger(id) || (id as number) < 1),
-    ).toEqual([]);
+    expect(tables.map(([table]) => table).sort()).toEqual([
+      "critics",
+      "movies",
+      "movies_theaters",
+      "reviews",
+      "theaters",
+    ]);
+    for (const [table, rows] of tables)
+      expect(rows.length, `${table} is empty`).toBeGreaterThan(0);
+    expect(bad).toEqual([]);
   });
 
   it("lists theaters with their movies", () => {

@@ -30,10 +30,12 @@ validation-relevant one and say why.
 
 ## Do The Work
 
-1. Create an isolated git worktree on a `codex/` branch unless Logan tells you
-   to work in the current checkout.
+1. For tracked changes, create an isolated git worktree on a `codex/` branch
+   unless Logan tells you to work in the current checkout.
 2. Preserve unrelated local changes. Never revert existing edits unless Logan
    explicitly asks.
+3. If the slice is multi-step or spans multiple subsystems, use the normal plan
+   workflow before implementation.
 
 ## Finish The Slice
 
