@@ -6,9 +6,9 @@
   "scripts": {
     "start": "vite --host 0.0.0.0",
     "dev": "vite --host 0.0.0.0",
-    "build": "svelte-kit sync && vite build",
+    "build": "svelte-kit sync && vite build && bun run scripts/verify-build.ts",
     "preview": "vite preview --host 0.0.0.0",
-    "type-check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "type-check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "type-check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
     "check": "bun run type-check",
     "lint": "bun run type-check",

@@ -34,6 +34,29 @@ describe("static demo data", () => {
     expect(readMovie(1)?.reviews).toHaveLength(7);
   });
 
+  it("keeps legacy positive integer ids that routes and components key on", () => {
+    const ids = (rows: object[], fields: string[]) =>
+      rows.flatMap((row) =>
+        fields.map((field) => (row as Record<string, unknown>)[field]),
+      );
+    const all = [
+      ...ids(listMovies(), ["movie_id"]),
+      ...ids(listTheaters(), ["theater_id"]),
+      ...listMovies().flatMap((movie) =>
+        ids(readMovie(movie.movie_id)?.reviews ?? [], [
+          "review_id",
+          "movie_id",
+          "critic_id",
+        ]),
+      ),
+    ];
+
+    expect(all.length).toBeGreaterThan(16);
+    expect(
+      all.filter((id) => !Number.isInteger(id) || (id as number) < 1),
+    ).toEqual([]);
+  });
+
   it("lists theaters with their movies", () => {
     const theaters = listTheaters();
 
