@@ -12,6 +12,7 @@
     "test": "bun run --filter welovemovies-front-end test",
     "type-check": "bun run --filter welovemovies-front-end type-check",
     "type-check:watch": "bun run --filter welovemovies-front-end type-check:watch",
+    "check": "bun run type-check && bun run test && bun run build",
     "seed:export": "bun run --filter welovemovies-front-end seed:export"
   },
   "devDependencies": {
