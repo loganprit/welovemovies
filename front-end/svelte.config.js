@@ -4,14 +4,19 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 /** @type {import("@sveltejs/kit").Config} */
 const config = {
   preprocess: vitePreprocess(),
+  compilerOptions: {
+    // Force runes mode for project files so legacy syntax (`export let`, `$:`) fails to compile.
+    runes: ({ filename }) =>
+      filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
+  },
   kit: {
     adapter: adapter({
-      fallback: "index.html"
+      fallback: "index.html",
     }),
     prerender: {
-      handleUnseenRoutes: "ignore"
-    }
-  }
+      handleUnseenRoutes: "ignore",
+    },
+  },
 };
 
 export default config;
