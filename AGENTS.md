@@ -15,3 +15,8 @@ that serves bundled demo data from `front-end/src/lib/data/`.
 ## Keep going
 
 Before you stop, ask yourself: "Is there a next step the user would want me to take?" If so, keep going until the requested work is complete. Stay within the user's authorized scope and pause when required approval or missing information blocks the next step.
+
+## Code Review Rules
+
+- A failed or aborted fetch must not stay in a cache. Evict the entry on failure, and never cache a fallback value created by cancellation.
+- In Svelte 5 components, values that an `$effect` reads must be `$state`, and timers or listeners a component starts must be cleaned up when it is destroyed.
