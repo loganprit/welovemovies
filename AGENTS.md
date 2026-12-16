@@ -19,4 +19,4 @@ Before you stop, ask yourself: "Is there a next step the user would want me to t
 ## Code Review Rules
 
 - A failed or aborted fetch must not stay in a cache. Evict the entry on failure, and never cache a fallback value created by cancellation.
-- In Svelte 5 components, values that an `$effect` reads must be `$state`, and timers or listeners a component starts must be cleaned up when it is destroyed.
+- In Svelte 5 components, a local value that changes and that an `$effect` must react to has to be `$state`. Props and `$derived` values are already tracked, and constants and imported functions need no tracking, so don't ask to convert them. Timers or listeners a component starts must be cleaned up when it is destroyed.
